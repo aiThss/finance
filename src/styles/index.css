@@ -1,4 +1,12 @@
+@layer theme, base, legacy, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
 @import "./tokens.css";
+@import "./ocr-glass.css";
+
+@custom-variant dark (&:where(:root:not([data-theme="light"]), :root:not([data-theme="light"]) *));
+
+@layer legacy {
 *,
 *::before,
 *::after {
@@ -62,7 +70,7 @@ a,
   user-select: none;
   -webkit-user-select: none;
 }
-button {
+button:not([data-glass-host]):not([data-glass-host] button) {
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   background: var(--surface-2);
@@ -80,18 +88,18 @@ button {
     background-color 140ms ease;
 }
 @media (hover: hover) and (pointer: fine) {
-  button:hover {
+  button:not([data-glass-host]):not([data-glass-host] button):hover {
     opacity: 0.88;
   }
 }
 button:focus:not(:focus-visible) {
   outline: none;
 }
-button:active {
+button:not([data-glass-host]):not([data-glass-host] button):active {
   transform: scale(0.975);
   outline: none !important;
 }
-button:disabled {
+button:not([data-glass-host]):not([data-glass-host] button):disabled {
   opacity: 0.45;
   cursor: not-allowed;
 }
@@ -3805,4 +3813,5 @@ body:has(dialog[open]) .update-prompt {
 .time-wheel-footer button.primary {
   background: var(--accent);
   color: var(--on-accent);
+}
 }

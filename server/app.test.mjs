@@ -137,6 +137,35 @@ describe("Gemini proxy contract", () => {
     expect(params.response_format.schema.properties.amountMinor.description)
       .toContain("never append zeros");
   });
+  it("supports optional receipt hint, merchant and note fields", async () => {
+    let params;
+    const richDraft = {
+      ...draft,
+      merchant: "Phở Thìn",
+      note: "1x Phở tái lăn",
+    };
+    const url = await start({
+      env: {},
+      generate: async (p) => {
+        params = p;
+        return { output_text: JSON.stringify(richDraft) };
+      },
+    });
+    const res = await fetch(url + "/api/ai/receipt", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        image: "aGVsbG8=",
+        mimeType: "image/jpeg",
+        hint: "Chia đôi với bạn",
+        context,
+      }),
+    });
+    expect(res.status).toBe(200);
+    expect(await res.json()).toEqual({ draft: richDraft });
+    expect(params.input[0].text).toContain("Chia đôi với bạn");
+    expect(params.input[0].text).not.toContain("aGVsbG8=");
+  });
   it("insights uses medium thinking with compact deterministic totals", async () => {
     let params;
     const url = await start({

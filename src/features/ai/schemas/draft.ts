@@ -7,5 +7,7 @@ export const aiDraftSchema = z.object({
   suggestedAccount: z.string().nullable(),
   occurredAt: z.string().datetime({ offset: true }),
   confidence: z.number().min(0).max(1),
+  merchant: z.string().max(120).nullable().optional(),
+  note: z.string().max(500).nullable().optional(),
 });
 export type AiDraft = z.infer<typeof aiDraftSchema>;

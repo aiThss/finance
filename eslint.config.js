@@ -10,6 +10,7 @@ export default ts.config(
       "android/**",
       "test-results/**",
       "playwright-report/**",
+      "src/components/liquid-glass/**",
     ],
   },
   js.configs.recommended,

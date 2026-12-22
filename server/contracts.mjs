@@ -8,6 +8,8 @@ export const draftSchema = z.object({
   suggestedAccount: z.string().max(80).nullable(),
   occurredAt: z.string().datetime({ offset: true }),
   confidence: z.number().min(0).max(1),
+  merchant: z.string().max(120).nullable().optional(),
+  note: z.string().max(500).nullable().optional(),
 });
 export const draftJsonSchema = {
   type: "object",
@@ -23,6 +25,16 @@ export const draftJsonSchema = {
     suggestedAccount: { type: ["string", "null"] },
     occurredAt: { type: "string" },
     confidence: { type: "number" },
+    merchant: {
+      type: ["string", "null"],
+      description:
+        "Store, restaurant, app, merchant, or transfer counterparty name shown on the receipt or bank screenshot; null if absent.",
+    },
+    note: {
+      type: ["string", "null"],
+      description:
+        "Concise Vietnamese summary of purchased items or bank transfer description (max 140 chars); null if nothing extra.",
+    },
   },
   required: [
     "type",
@@ -51,6 +63,7 @@ export const receiptSchema = z.object({
     .max(5600000)
     .regex(/^[A-Za-z0-9+/]+={0,2}$/),
   mimeType: z.enum(["image/jpeg", "image/png", "image/webp"]),
+  hint: z.string().trim().max(500).optional(),
   context,
 });
 const total = z.number().int().safe();
